@@ -81,11 +81,11 @@ async function loadScene() {
       const [bytes, color, normal, roughness] = await Promise.all([
         readAsset(path).then(response => response.arrayBuffer()),
         textures.loadAsync('./assets/' + materialName + '-color.jpg'),
-        textures.loadAsync('./assets/' + materialName + '-normal.png'),
+        key === 'fort' ? null : textures.loadAsync('./assets/' + materialName + '-normal.png'),
         textures.loadAsync('./assets/' + materialName + '-rough.png'),
       ]);
       color.colorSpace = THREE.SRGBColorSpace;
-      for (const map of [color, normal, roughness]) {
+      for (const map of [color, normal, roughness].filter(Boolean)) {
         map.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
       }
       const data = new THREE.InterleavedBuffer(new Float32Array(bytes, 0, count * 8), 8);
@@ -97,7 +97,7 @@ async function loadScene() {
       const material = new THREE.MeshStandardMaterial({
         map: color, normalMap: normal, roughnessMap: roughness, side: THREE.DoubleSide,
       });
-      material.normalScale.setScalar(key === 'fort' ? .27 : .48);
+      if (normal) material.normalScale.setScalar(.48);
       if (name === 'Luz') {
         material.emissive.setHex(0xffc16f);
         material.emissiveIntensity = 2.4;

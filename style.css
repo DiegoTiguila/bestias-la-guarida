@@ -1,6 +1,6 @@
 @font-face{font-family:"Bestias Charcuterie";src:local("Charcuterie Sans Bold"),local("CharcuterieSans-Bold");font-weight:700}
 @font-face{font-family:"Bestias Adelphi";src:local("Adelphi PE Variable"),local("AdelphiPEVF-All");font-weight:100 900}
-:root{color-scheme:dark;--paper:#f2e7d0;--ink:#242320;--moss:#435642;--blue:#718894;--gold:#e5b756;--thread:#ae342e;--accent:var(--thread);--edge:clamp(1.2rem,5.5vw,6.5rem);font-family:"Bestias Adelphi","Adelphi PE Variable",system-ui,sans-serif;background:#0a0817;color:var(--ink)}
+:root{color-scheme:dark;--paper:#f2e7d0;--ink:#242320;--moss:#435642;--blue:#718894;--gold:#e5b756;--thread:#ae342e;--accent:var(--thread);--edge:clamp(1.2rem,5.5vw,6.5rem);--editorial-text:"Bestias Adelphi","Adelphi PE Variable",system-ui,sans-serif;font-family:var(--editorial-text);background:#0a0817;color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0}
 a{color:inherit}
@@ -31,10 +31,11 @@ em{color:var(--accent);font-style:normal}
 .stop{height:auto;min-height:150svh;padding-block:clamp(1rem,6svh,4rem) 24svh}
 .stop:last-child{min-height:132svh;padding-bottom:12svh}
 #puerta .story{top:auto;margin-top:34svh}
-.story p:not(.label),.story li{max-width:57ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55}
+.story p,.story li,.story a{font-family:var(--editorial-text)}
+.story p:not(.label),.story li{font-weight:400;max-width:57ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55}
 .story ul,.story ol{margin:1rem 0 0;padding-left:1.25rem}
 .story li+li{margin-top:.65rem}
-.story strong{color:var(--moss)}
+.story strong,.story p.subtitle{color:var(--moss);font-weight:650}
 .enter{display:inline-block;text-decoration-color:var(--blue);text-decoration-thickness:.13em}
 .enter:focus-visible{outline-color:var(--ink);background:var(--gold)}
 @media(max-height:660px){.story{position:relative;top:auto}}
