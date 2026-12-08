@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./style.css?v=bocetos">
   <script defer src="./vendor/gsap.min.js"></script>
   <script defer src="./vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="./tour.js?v=bocetos"></script>
+  <script type="module" src="./tour.js?v=scroll-suave"></script>
 </head>
 <body>
   <div class="stage" aria-hidden="true"><canvas id="fort"></canvas></div>
@@ -17,7 +17,7 @@
   <audio id="music" loop preload="none" src="./assets/play-song.m4a"></audio>
   <button id="music-toggle" type="button">Activar música</button>
   <main id="recorrido" aria-label="Recorrido por la guarida de Bestias">
-    <section id="puerta" class="stop">
+    <section id="puerta" class="stop" tabindex="-1">
       <div class="story">
         <h1>¿Qué es Bestias?</h1>
         <p class="subtitle">Una historia fantástica que todos ayudan a imaginar.</p>

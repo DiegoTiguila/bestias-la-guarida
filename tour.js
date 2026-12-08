@@ -5,6 +5,14 @@ const status = document.querySelector('#scene-status');
 const canvas = document.querySelector('#fort');
 const music = document.querySelector('#music');
 const musicToggle = document.querySelector('#music-toggle');
+document.querySelector('.enter').addEventListener('click', event => {
+  if (reduceMotion.matches || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  history.pushState(null, '', event.currentTarget.hash);
+  const entrance = document.querySelector('#puerta');
+  entrance.focus({preventScroll: true});
+  entrance.scrollIntoView({behavior: 'smooth'});
+});
 music.volume = .32;
 music.addEventListener('playing', () => {
   musicToggle.textContent = 'Pausar música';
@@ -189,11 +197,12 @@ async function loadScene() {
     fov,
   }));
   let stops = [];
-  let lastScroll = window.scrollY;
+  const playhead = {progress: 0};
+  let scrollRange = 0;
+  let scrollStart = 0;
   let mobile;
 
-  function draw(scroll = lastScroll) {
-    lastScroll = scroll;
+  function draw(scroll) {
     const first = Math.max(0, stops.findLastIndex(start => scroll >= start));
     const last = Math.min(first + 1, shots.length - 1);
     const start = stops[first];
@@ -202,9 +211,8 @@ async function loadScene() {
     const from = destinations[first];
     const to = destinations[last];
     const drift = THREE.MathUtils.smootherstep(progress, .04, first === last ? 1 : .68);
-    const blend = reduceMotion.matches || first === last ? 0 : THREE.MathUtils.smootherstep(progress, .72, 1);
+    const blend = reduceMotion.matches || first === last ? 0 : THREE.MathUtils.smootherstep(progress, .57, 1);
 
-    document.documentElement.classList.toggle('has-scrolled', scroll > 55);
     camera.position.copy(from.eye);
     if (!reduceMotion.matches) camera.position.addScaledVector(from.drift, drift);
     camera.position.lerp(to.eye, blend);
@@ -228,21 +236,42 @@ async function loadScene() {
   resize();
   const {gsap, ScrollTrigger} = window;
   gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.create({
+  const cameraMotion = gsap.to(playhead, {
+    progress: 1,
+    ease: 'none',
+    paused: true,
+    onUpdate() {
+      if (!reduceMotion.matches && stops.length) {
+        draw(scrollStart + playhead.progress * scrollRange);
+      }
+    },
+  });
+  const tour = ScrollTrigger.create({
     trigger: '#recorrido',
     start: 'top top',
     end: 'bottom bottom',
+    animation: cameraMotion,
+    scrub: reduceMotion.matches ? true : .65,
     onRefresh(self) {
       resize();
-      stops = destinations.map(({section}) => self.scroll() + section.getBoundingClientRect().top);
+      scrollStart = self.start;
+      scrollRange = self.end - self.start;
+      const scroll = self.scroll();
+      stops = destinations.map(({section}) => scroll + section.getBoundingClientRect().top);
       stops.push(self.end);
-      draw(self.scroll());
+      document.documentElement.classList.toggle('has-scrolled', scroll > 55);
+      draw(scroll);
     },
     onUpdate(self) {
-      draw(self.scroll());
+      document.documentElement.classList.toggle('has-scrolled', self.scroll() > 55);
+      if (reduceMotion.matches) draw(self.scroll());
     },
   });
-  reduceMotion.addEventListener('change', () => draw());
+  reduceMotion.addEventListener('change', () => {
+    tour.scrubDuration(reduceMotion.matches ? 0 : .65);
+    cameraMotion.totalProgress(tour.progress);
+    draw(tour.scroll());
+  });
   document.documentElement.classList.add('ready');
   status.textContent = '';
 }
