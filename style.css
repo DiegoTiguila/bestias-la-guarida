@@ -1,6 +1,6 @@
 @font-face{font-family:"Bestias Charcuterie";src:local("Charcuterie Sans Bold"),local("CharcuterieSans-Bold");font-weight:700}
 @font-face{font-family:"Bestias Adelphi";src:local("Adelphi PE Variable"),local("AdelphiPEVF-All");font-weight:100 900}
-:root{color-scheme:dark;--paper:#f2e7d0;--ink:#242320;--moss:#435642;--blue:#718894;--gold:#e5b756;--thread:#ae342e;--accent:var(--thread);--edge:clamp(1.2rem,5.5vw,6.5rem);--editorial-text:"Bestias Adelphi","Adelphi PE Variable",system-ui,sans-serif;font-family:var(--editorial-text);background:#0a0817;color:var(--ink)}
+:root{color-scheme:dark;--paper:#f2e7d0;--ink:#242320;--moss:#435642;--blue:#718894;--gold:#e5b756;--thread:#ae342e;--accent:var(--thread);--edge:clamp(1.2rem,5.5vw,6.5rem);--editorial-text:"adelphi-pe-variable","Bestias Adelphi","Adelphi PE Variable",system-ui,sans-serif;font-family:var(--editorial-text);background:#0a0817;color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0}
 a{color:inherit}
@@ -20,7 +20,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .has-scrolled #puerta .story,html:has(#scene-status[data-error]) #puerta .story{visibility:visible;opacity:1}
 .story a{pointer-events:auto}
 .label{font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 .65rem}
-h1,h2{color:var(--thread);font-family:"Bestias Charcuterie","Charcuterie Sans","Avenir Next Condensed",sans-serif;font-weight:700;font-size:clamp(2rem,3.5vw,3.7rem);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1,h2{color:var(--thread);font-family:"charcuterie-sans","Bestias Charcuterie","Charcuterie Sans","Avenir Next Condensed",sans-serif;font-weight:700;font-size:clamp(2rem,3.5vw,3.7rem);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
 em{color:var(--accent);font-style:normal}
 .story p:not(.label){max-width:32ch;line-height:1.5;font-size:clamp(1rem,1.45vw,1.15rem);margin:.8rem 0 0}
 .enter{margin-top:1rem;text-underline-offset:.3em}
@@ -36,6 +36,7 @@ em{color:var(--accent);font-style:normal}
 .story ul,.story ol{margin:1rem 0 0;padding-left:1.25rem}
 .story li+li{margin-top:.65rem}
 .story strong,.story p.subtitle{color:var(--moss);font-weight:650}
+.story p.subtitle{font-size:clamp(1.1rem,1.65vw,1.35rem);line-height:1.35;margin-block:1rem}
 .enter{display:inline-block;text-decoration-color:var(--blue);text-decoration-thickness:.13em}
 .enter:focus-visible{outline-color:var(--ink);background:var(--gold)}
 @media(max-height:660px){.story{position:relative;top:auto}}
