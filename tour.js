@@ -7,7 +7,7 @@ const canvas = document.querySelector('#fort');
 // Each section arrives on a framed subject, then drifts before the next transition.
 const shots = [
   { id: 'puerta', eye: [.99, 1.16, 2.24], target: [.04, 1.0, -.52], drift: [-.15, -.06, -.52], fov: 55 },
-  { id: 'mirar', eye: [.88, 1.06, 1.02], target: [.27, 1.49, .01], drift: [-.13, .10, -.25], fov: 39 },
+  { id: 'mirar', eye: [.83, 1.00, .99], target: [.18, 1.47, -.09], drift: [-.16, .13, -.23], fov: 36 },
   { id: 'mesa', eye: [.74, 1.24, .56], target: [-.22, .58, -.29], drift: [-.15, .17, -.24], fov: 45 },
   { id: 'ficcion', eye: [.51, 1.04, -.36], target: [-.60, 1.02, -1.58], drift: [-.17, .07, -.11], fov: 34 },
   { id: 'tecnologia', eye: [.91, .48, .36], target: [1.04, .24, -.25], drift: [.09, -.05, -.24], fov: 40 },
