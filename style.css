@@ -27,7 +27,7 @@ em{color:var(--accent);font-style:normal}
 @media(max-width:680px){.stage::after{background:linear-gradient(0deg,#0a0817ed,transparent 62%)}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
 
-.story{display:block;top:clamp(1rem,6svh,4rem);height:auto;max-width:min(36rem,46vw);margin-right:var(--edge);padding:clamp(1rem,3vw,2rem);background:var(--paper);color:var(--ink);text-shadow:none}
+.story{display:block;top:clamp(1rem,6svh,4rem);height:auto;max-width:min(36rem,46vw);margin-right:var(--edge);padding:clamp(1rem,3vw,2rem);background:var(--paper);color:var(--ink);border:0;outline:0;box-shadow:none;text-shadow:none}
 .stop{height:auto;min-height:150svh;padding-block:clamp(1rem,6svh,4rem) 24svh}
 .stop:last-child{min-height:132svh;padding-bottom:12svh}
 #puerta .story{top:auto;margin-top:34svh}
