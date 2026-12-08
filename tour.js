@@ -13,12 +13,12 @@ const shots = [
 
 // Keep the house and its door together along the back wall.
 const boxOffsets = {
-  Puerta: [-.57, -.02, -1.59],
+  Puerta: [-.57, -.02, -1.34],
   'Caja 1': [1.32, -.04, -.61],
-  'Caja 2': [.51, -.03, -1.52],
-  'Caja 3': [-.57, -.03, -1.59],
+  'Caja 2': [.41, -.03, -1.37],
+  'Caja 3': [-.57, -.03, -1.34],
   'Caja 4': [-1.49, -.02, -1.33],
-  tubo: [-.61, -.03, -1.30],
+  tubo: [-1.01, -.03, -1.30],
 };
 const lanterns = [[.27, 1.52, .01], [-.79, 1.49, -1.17], [.95, 1.44, -.88]];
 
@@ -148,7 +148,8 @@ async function loadScene() {
     scrollTrigger: {
       trigger: '#recorrido',
       start: 'top top',
-      end: 'bottom bottom',
+      endTrigger: '#ficcion',
+      end: 'top top',
       scrub: true,
     },
   });

@@ -20,9 +20,21 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .has-scrolled #puerta .story,html:has(#scene-status[data-error]) #puerta .story{visibility:visible;opacity:1}
 .story a{pointer-events:auto}
 .label{font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 .65rem}
-h2{font-family:"Bestias Charcuterie","Charcuterie Sans","Avenir Next Condensed",sans-serif;font-weight:700;font-size:clamp(2.5rem,5vw,5.4rem);line-height:.9;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1,h2{font-family:"Bestias Charcuterie","Charcuterie Sans","Avenir Next Condensed",sans-serif;font-weight:700;font-size:clamp(2rem,3.5vw,3.7rem);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
 em{color:var(--accent);font-style:normal}
 .story p:not(.label){max-width:32ch;line-height:1.5;font-size:clamp(1rem,1.45vw,1.15rem);margin:.8rem 0 0}
 .enter{margin-top:1rem;text-underline-offset:.3em}
 @media(max-width:680px){.stage::after{background:linear-gradient(0deg,#0a0817ed,transparent 62%)}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
+
+.story{display:block;top:clamp(1rem,6svh,4rem);height:auto;max-width:36rem;margin-right:var(--edge);padding:clamp(1rem,3vw,2rem);background:#100d20;color:#f8ecdf;text-shadow:none;border:1px solid #52465e;border-radius:.5rem}
+.stop{height:auto;min-height:150svh;padding-block:clamp(1rem,6svh,4rem) 24svh}
+.stop:last-child{min-height:100svh;padding-bottom:12svh}
+#puerta .story{top:auto;margin-top:34svh}
+.story p:not(.label),.story li{max-width:57ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55}
+.story ul,.story ol{margin:1rem 0 0;padding-left:1.25rem}
+.story li+li{margin-top:.65rem}
+.story strong{color:#ffd2b7}
+.enter{display:inline-block}
+@media(max-height:660px){.story{position:relative;top:auto}}
+@media(max-width:680px){.story{position:relative;top:auto;margin-top:44svh}.stop:not(:last-child){padding-bottom:12svh}}
