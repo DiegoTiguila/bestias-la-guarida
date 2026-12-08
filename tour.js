@@ -3,6 +3,26 @@ import * as THREE from './vendor/three.module.min.js';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const status = document.querySelector('#scene-status');
 const canvas = document.querySelector('#fort');
+const music = document.querySelector('#music');
+const musicToggle = document.querySelector('#music-toggle');
+music.volume = .32;
+music.addEventListener('playing', () => {
+  musicToggle.textContent = 'Pausar música';
+});
+music.addEventListener('pause', () => {
+  musicToggle.textContent = 'Activar música';
+});
+musicToggle.addEventListener('click', async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+    } catch {
+      musicToggle.textContent = 'Reintentar música';
+    }
+  } else {
+    music.pause();
+  }
+});
 
 // Each section arrives on a framed subject, then drifts before the next transition.
 const shots = [
@@ -35,6 +55,51 @@ function addLanterns(scene, model) {
     lantern.add(bulb);
     scene.add(lantern);
   });
+}
+
+// Positions are relative to the center of the tabletop.
+const sketches = [
+  { file: 'portada', x: -.29, z: -.16, size: .28, angle: .42 },
+  { file: 'objetos', x: -.29, z: .17, size: .30, angle: .85 },
+  { file: 'lobo', x: -.06, z: -.28, size: .26, angle: .58 },
+  { file: 'tipografia', x: .19, z: -.20, size: .28, angle: 1.03 },
+  { file: 'walkie', x: .25, z: .07, size: .29, angle: .62 },
+  { file: 'objetos-2', x: .04, z: .27, size: .30, angle: .94 },
+];
+
+async function addSketches(table, textures, renderer) {
+  await Promise.all(sketches.map(async ({file, x, z, size, angle}, index) => {
+    const image = await textures.loadAsync('./assets/hojas/' + file + '.png');
+    const print = document.createElement('canvas');
+    const margin = 28;
+    print.width = image.image.width + margin * 2;
+    print.height = image.image.height + margin * 2;
+    const ink = print.getContext('2d');
+    ink.fillStyle = '#f2e7d0';
+    ink.fillRect(0, 0, print.width, print.height);
+    ink.globalCompositeOperation = 'multiply';
+    ink.drawImage(image.image, margin, margin);
+    image.dispose();
+    const map = new THREE.CanvasTexture(print);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const scale = size / Math.max(print.width, print.height);
+    const geometry = new THREE.PlaneGeometry(print.width * scale, print.height * scale, 12, 12);
+    geometry.rotateX(-Math.PI / 2);
+    const positions = geometry.attributes.position;
+    const uv = geometry.attributes.uv;
+    for (let i = 0; i < positions.count; i++) {
+      const corner = Math.pow(uv.getX(i) * uv.getY(i), 5);
+      positions.setY(i, corner * .009);
+    }
+    geometry.computeVertexNormals();
+    const sheet = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+      map, roughness: .94, side: THREE.DoubleSide,
+    }));
+    sheet.position.set(x, .600 + index * .0008, z);
+    sheet.rotation.y = angle;
+    table.add(sheet);
+  }));
 }
 
 async function loadScene() {
@@ -111,6 +176,7 @@ async function loadScene() {
       if (key === 'cajas') mesh.position.fromArray(boxOffsets[name]);
       object.add(mesh);
     }));
+    if (key === 'mesa') await addSketches(object, textures, renderer);
     if (key === 'lamp') addLanterns(scene, object);
     else scene.add(object);
   }));

@@ -6,14 +6,16 @@
   <meta name="description" content="Recorre la guarida de Bestias desde la mirada de sus niños.">
   <title>Bestias · La guarida</title>
   <link rel="stylesheet" href="https://use.typekit.net/oby8yfy.css">
-  <link rel="stylesheet" href="./style.css?v=tipografia">
+  <link rel="stylesheet" href="./style.css?v=bocetos">
   <script defer src="./vendor/gsap.min.js"></script>
   <script defer src="./vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="./tour.js?v=entrada"></script>
+  <script type="module" src="./tour.js?v=bocetos"></script>
 </head>
 <body>
   <div class="stage" aria-hidden="true"><canvas id="fort"></canvas></div>
   <p id="scene-status" role="status">Cargando la guarida…</p>
+  <audio id="music" loop preload="none" src="./assets/play-song.m4a"></audio>
+  <button id="music-toggle" type="button">Activar música</button>
   <main id="recorrido" aria-label="Recorrido por la guarida de Bestias">
     <section id="puerta" class="stop">
       <div class="story">
