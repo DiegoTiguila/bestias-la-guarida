@@ -1,0 +1,94 @@
+{
+  "fort": [
+    {
+      "name": "FABRIC 1_2072",
+      "path": "fort-0.bin",
+      "count": 58385,
+      "vertices": 314178
+    },
+    {
+      "name": "FABRIC 1 Copy 1_2075",
+      "path": "fort-1.bin",
+      "count": 402,
+      "vertices": 1173
+    }
+  ],
+  "cajas": [
+    {
+      "name": "Puerta",
+      "path": "cajas-0.bin",
+      "count": 104,
+      "vertices": 276
+    },
+    {
+      "name": "Caja 4",
+      "path": "cajas-1.bin",
+      "count": 1759,
+      "vertices": 7968
+    },
+    {
+      "name": "Caja 3",
+      "path": "cajas-2.bin",
+      "count": 2109,
+      "vertices": 8304
+    },
+    {
+      "name": "Caja 1",
+      "path": "cajas-3.bin",
+      "count": 1906,
+      "vertices": 8352
+    },
+    {
+      "name": "Caja 2",
+      "path": "cajas-4.bin",
+      "count": 971,
+      "vertices": 4236
+    },
+    {
+      "name": "tubo",
+      "path": "cajas-5.bin",
+      "count": 187,
+      "vertices": 864
+    }
+  ],
+  "mesa": [
+    {
+      "name": "patas",
+      "path": "mesa-0.bin",
+      "count": 1708,
+      "vertices": 8448
+    },
+    {
+      "name": "Mesa",
+      "path": "mesa-1.bin",
+      "count": 1012,
+      "vertices": 3456
+    }
+  ],
+  "lamp": [
+    {
+      "name": "Bara",
+      "path": "lamp-0.bin",
+      "count": 119,
+      "vertices": 480
+    },
+    {
+      "name": "Luz",
+      "path": "lamp-1.bin",
+      "count": 561,
+      "vertices": 2880
+    },
+    {
+      "name": "Lamp",
+      "path": "lamp-2.bin",
+      "count": 1955,
+      "vertices": 10752
+    },
+    {
+      "name": "Base",
+      "path": "lamp-3.bin",
+      "count": 6270,
+      "vertices": 32640
+    }
+  ]
+}

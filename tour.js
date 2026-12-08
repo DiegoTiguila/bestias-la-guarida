@@ -1,0 +1,168 @@
+import * as THREE from './vendor/three.module.min.js';
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const status = document.querySelector('#scene-status');
+const canvas = document.querySelector('#fort');
+
+// Coordinates are in meters in the exported model. Each shot defines an eye and a target.
+const shots = [
+  { eye: [.99, 1.16, 2.24], target: [.04, 1.0, -.52] },
+  { eye: [.88, 1.08, .93], target: [-.18, .57, -.28] },
+  { eye: [.93, .84, -.62], target: [.31, .31, -1.30] },
+];
+
+// Keep the house and its door together along the back wall.
+const boxOffsets = {
+  Puerta: [-.57, -.02, -1.59],
+  'Caja 1': [1.32, -.04, -.61],
+  'Caja 2': [.51, -.03, -1.52],
+  'Caja 3': [-.57, -.03, -1.59],
+  'Caja 4': [-1.49, -.02, -1.33],
+  tubo: [-.61, -.03, -1.30],
+};
+const lanterns = [[.27, 1.52, .01], [-.79, 1.49, -1.17], [.95, 1.44, -.88]];
+
+function addLanterns(scene, model) {
+  lanterns.forEach(position => {
+    const lantern = model.clone();
+    lantern.position.fromArray(position);
+    lantern.scale.setScalar(.83);
+    const bulb = new THREE.PointLight(0xff8753, .88, 2.4, 2);
+    bulb.position.y = -.11;
+    lantern.add(bulb);
+    scene.add(lantern);
+  });
+}
+
+async function loadScene() {
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(47, 1, .025, 36);
+  const target = new THREE.Vector3();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = .96;
+  scene.background = new THREE.Color(0x0a0817);
+  scene.fog = new THREE.FogExp2(0x0a0817, .10);
+
+  scene.add(new THREE.HemisphereLight(0x817aff, 0x43263e, .67));
+  const blueFill = new THREE.DirectionalLight(0x555cff, .53);
+  blueFill.position.set(1, 2, 3);
+  scene.add(blueFill);
+  const canopy = new THREE.PointLight(0xf42775, 1.25, 2.8, 2);
+  canopy.position.set(-.34, 1.48, -.73);
+  const edge = new THREE.PointLight(0x486bff, .95, 2.8, 2);
+  edge.position.set(.93, 1.03, -.18);
+  scene.add(canopy, edge);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshStandardMaterial({color:0x171321}));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -.012;
+  scene.add(ground);
+
+  const textures = new THREE.TextureLoader();
+  const manifest = await readAsset('models.json').then(response => response.json());
+  const placements = {
+    fort: [0, 0, 0],
+    cajas: [0, 0, 0],
+    mesa: [-.22, 0, -.29],
+    lamp: [0, 0, 0],
+  };
+  await Promise.all(Object.entries(manifest).map(async ([key, parts]) => {
+    const object = new THREE.Group();
+    object.position.fromArray(placements[key]);
+    if (key === 'fort') object.scale.set(1.35, 1.24, 1.4);
+    await Promise.all(parts.map(async ({name, path, count, vertices}, index) => {
+      const materialName = key === 'fort' ? 'fort-' + index : name.replaceAll(' ', '-');
+      const [bytes, color, normal, roughness] = await Promise.all([
+        readAsset(path).then(response => response.arrayBuffer()),
+        textures.loadAsync('./assets/' + materialName + '-color.jpg'),
+        textures.loadAsync('./assets/' + materialName + '-normal.png'),
+        textures.loadAsync('./assets/' + materialName + '-rough.png'),
+      ]);
+      color.colorSpace = THREE.SRGBColorSpace;
+      for (const map of [color, normal, roughness]) {
+        map.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+      }
+      const data = new THREE.InterleavedBuffer(new Float32Array(bytes, 0, count * 8), 8);
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.InterleavedBufferAttribute(data, 3, 0));
+      geometry.setAttribute('normal', new THREE.InterleavedBufferAttribute(data, 3, 3));
+      geometry.setAttribute('uv', new THREE.InterleavedBufferAttribute(data, 2, 6));
+      geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes, count * 32, vertices), 1));
+      const material = new THREE.MeshStandardMaterial({
+        map: color, normalMap: normal, roughnessMap: roughness, side: THREE.DoubleSide,
+      });
+      material.normalScale.setScalar(key === 'fort' ? .27 : .48);
+      if (name === 'Luz') {
+        material.emissive.setHex(0xffc16f);
+        material.emissiveIntensity = 2.4;
+      }
+      if (name === 'Lamp') {
+        material.emissiveMap = color;
+        material.emissive.setHex(0xff6837);
+        material.emissiveIntensity = 2.7;
+      }
+      const mesh = new THREE.Mesh(geometry, material);
+      if (key === 'cajas') mesh.position.fromArray(boxOffsets[name]);
+      object.add(mesh);
+    }));
+    if (key === 'lamp') addLanterns(scene, object);
+    else scene.add(object);
+  }));
+
+  const destinations = shots.map(({eye, target}) => ({
+    eye: new THREE.Vector3(...eye),
+    target: new THREE.Vector3(...target),
+  }));
+  const progress = {value: 0};
+  function draw() {
+    document.documentElement.classList.toggle('has-scrolled', progress.value > .055);
+    const value = reduceMotion.matches ? Math.min(shots.length - 1, Math.floor(progress.value + .001)) : progress.value;
+    const first = Math.floor(value);
+    const last = Math.min(first + 1, shots.length - 1);
+    const blend = THREE.MathUtils.smootherstep(value - first, .44, .93);
+    camera.position.lerpVectors(destinations[first].eye, destinations[last].eye, blend);
+    target.lerpVectors(destinations[first].target, destinations[last].target, blend);
+    camera.lookAt(target);
+    renderer.render(scene, camera);
+  }
+  function resize() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.fov = width < 680 ? 67 : 55;
+    // Leave room for captions on the left at desktop sizes and below on mobile.
+    camera.setViewOffset(width, height, 0, width < 680 ? height * .11 : 0, width, height);
+    camera.updateProjectionMatrix();
+    draw();
+  }
+  window.addEventListener('resize', resize);
+  reduceMotion.addEventListener('change', draw);
+  resize();
+  window.gsap.registerPlugin(window.ScrollTrigger);
+  window.gsap.to(progress, {
+    value: shots.length - 1,
+    ease: 'none',
+    onUpdate: draw,
+    scrollTrigger: {
+      trigger: '#recorrido',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+    },
+  });
+  document.documentElement.classList.add('ready');
+  status.textContent = '';
+}
+
+async function readAsset(file) {
+  const response = await fetch('./assets/' + file);
+  if (!response.ok) throw new Error('No se pudo cargar ' + file);
+  return response;
+}
+loadScene().catch(error => {
+  status.dataset.error = '';
+  status.textContent = 'La vista 3D no está disponible.';
+  console.error(error);
+});

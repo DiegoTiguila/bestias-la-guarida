@@ -1,0 +1,28 @@
+@font-face{font-family:"Bestias Charcuterie";src:local("Charcuterie Sans Bold"),local("CharcuterieSans-Bold");font-weight:700}
+@font-face{font-family:"Bestias Adelphi";src:local("Adelphi PE Variable"),local("AdelphiPEVF-All");font-weight:100 900}
+:root{color-scheme:dark;--ink:#f8ecdf;--accent:#ffb48a;--edge:clamp(1.2rem,5.5vw,6.5rem);font-family:"Bestias Adelphi","Adelphi PE Variable",system-ui,sans-serif;background:#0a0817;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.stage{position:fixed;inset:0;background:#0a0817;pointer-events:none}
+#fort{display:block;width:100%;height:100%;opacity:0;transition:opacity .45s}
+.ready #fort{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0817db,transparent 64%),linear-gradient(0deg,#0a0817b0,transparent 42%);opacity:0;transition:opacity .3s}
+.has-scrolled .stage::after{opacity:1}
+#scene-status{position:fixed;z-index:2;inset:auto var(--edge) 1rem;margin:0;font-size:.875rem}
+#scene-status:empty{display:none}
+#recorrido{position:relative}
+.stop{height:150svh;position:relative;pointer-events:none}
+.stop:last-child{height:100svh}
+.story{position:sticky;top:0;height:100svh;display:flex;justify-content:flex-end;align-items:flex-start;flex-direction:column;margin-inline:var(--edge);max-width:30rem;padding:0 0 clamp(2rem,8vh,6rem);pointer-events:none;text-shadow:0 2px 18px #080612}
+#puerta .story{visibility:hidden;opacity:0;transition:opacity .3s}
+.has-scrolled #puerta .story,html:has(#scene-status[data-error]) #puerta .story{visibility:visible;opacity:1}
+.story a{pointer-events:auto}
+.label{font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 .65rem}
+h2{font-family:"Bestias Charcuterie","Charcuterie Sans","Avenir Next Condensed",sans-serif;font-weight:700;font-size:clamp(2.5rem,5vw,5.4rem);line-height:.9;letter-spacing:-.025em;margin:0;text-wrap:balance}
+em{color:var(--accent);font-style:normal}
+.story p:not(.label){max-width:32ch;line-height:1.5;font-size:clamp(1rem,1.45vw,1.15rem);margin:.8rem 0 0}
+.enter{margin-top:1rem;text-underline-offset:.3em}
+@media(max-width:680px){.stage::after{background:linear-gradient(0deg,#0a0817ed,transparent 62%)}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
