@@ -6,20 +6,39 @@
   <meta name="description" content="Recorre la guarida de Bestias desde la mirada de sus niños.">
   <title>Bestias · La guarida</title>
   <link rel="stylesheet" href="https://use.typekit.net/oby8yfy.css">
-  <link rel="stylesheet" href="./style.css?v=bocetos">
+  <link rel="stylesheet" href="./style.css?v=caja">
   <script defer src="./vendor/gsap.min.js"></script>
   <script defer src="./vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="./tour.js?v=scroll-suave"></script>
+  <script type="module" src="./tour.js?v=caja"></script>
 </head>
 <body>
   <div class="stage" aria-hidden="true"><canvas id="fort"></canvas></div>
   <p id="scene-status" role="status">Cargando la guarida…</p>
+  <header class="cover" aria-labelledby="welcome-title">
+    <div class="cover-content">
+      <img class="cover-logo" src="./assets/bestias-white.png" alt="Logo de Bestias" width="3334" height="3334">
+      <h1 id="welcome-title">Bienvenido al mundo de Bestias</h1>
+      <div class="cover-copy">
+        <p>Aquí, lo extraordinario vive escondido entre las cosas de todos los días.</p>
+        <p>Nosotros sabemos que hay rastros, criaturas y sucesos raros por ahí… solo hace falta alguien que quiera mirar de verdad.</p>
+        <p>Si te animas, puedes ayudarnos a encontrarlos y volverte parte de esta historia.</p>
+      </div>
+      <a class="cover-action" href="#puerta">
+        <span class="cover-signal" aria-hidden="true">
+          <span class="cover-ring"></span>
+          <span class="cover-ring"></span>
+          <span class="cover-core"><span class="cover-box-fallback">Top Secret</span><img class="cover-box" alt="" hidden></span>
+        </span>
+        <span>Quiero explorar</span>
+      </a>
+    </div>
+  </header>
   <audio id="music" loop preload="none" src="./assets/play-song.m4a"></audio>
   <button id="music-toggle" type="button">Activar música</button>
   <main id="recorrido" aria-label="Recorrido por la guarida de Bestias">
     <section id="puerta" class="stop" tabindex="-1">
       <div class="story">
-        <h1>¿Qué es Bestias?</h1>
+        <h2>¿Qué es Bestias?</h2>
         <p class="subtitle">Una historia fantástica que todos ayudan a imaginar.</p>
         <p>Bestias nace de la búsqueda por resignificar el papel de la tecnología: pasar de ser algo que demanda constantemente nuestra atención y nos distancia del mundo a una herramienta que nos invita a explorarlo y verlo con nuevos ojos.</p>
         <p>A través de un ejercicio de narrativa colectiva, dos niños curiosos y extraños, convencidos de que nuestro mundo está habitado por criaturas fantásticas y fenómenos sobrenaturales, buscan reclutar exploradores que los ayuden a recolectar pistas de este universo escondido.</p>

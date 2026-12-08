@@ -5,7 +5,32 @@ const status = document.querySelector('#scene-status');
 const canvas = document.querySelector('#fort');
 const music = document.querySelector('#music');
 const musicToggle = document.querySelector('#music-toggle');
-document.querySelector('.enter').addEventListener('click', event => {
+const explore = document.querySelector('.cover-action');
+const {gsap, ScrollTrigger} = window;
+const core = explore.querySelector('.cover-core');
+const rings = explore.querySelectorAll('.cover-ring');
+const coverMotion = gsap.matchMedia();
+coverMotion.add('(prefers-reduced-motion: no-preference)', () => {
+  const ripple = gsap.fromTo(rings, {scale: 1, opacity: .56}, {
+    scale: 2.1, opacity: 0, duration: 1.45, stagger: .38, repeat: -1, repeatDelay: .5,
+    ease: 'power2.out',
+  });
+  const hover = () => gsap.to(core, {scale: 1.13, duration: .28, overwrite: 'auto'});
+  const leave = () => gsap.to(core, {scale: 1, duration: .28, overwrite: 'auto'});
+  const press = () => {
+    ripple.restart();
+    gsap.fromTo(core, {scale: .83}, {scale: 1, duration: .48, ease: 'back.out(2)', overwrite: 'auto'});
+  };
+  explore.addEventListener('pointerenter', hover);
+  explore.addEventListener('pointerleave', leave);
+  explore.addEventListener('click', press);
+  return () => {
+    explore.removeEventListener('pointerenter', hover);
+    explore.removeEventListener('pointerleave', leave);
+    explore.removeEventListener('click', press);
+  };
+});
+for (const link of [explore, document.querySelector('.enter')]) link.addEventListener('click', event => {
   if (reduceMotion.matches || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
   history.pushState(null, '', event.currentTarget.hash);
@@ -110,6 +135,52 @@ async function addSketches(table, textures, renderer) {
   }));
 }
 
+function meshGeometry(bytes, count, vertices) {
+  const data = new THREE.InterleavedBuffer(new Float32Array(bytes, 0, count * 8), 8);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.InterleavedBufferAttribute(data, 3, 0));
+  geometry.setAttribute('normal', new THREE.InterleavedBufferAttribute(data, 3, 3));
+  geometry.setAttribute('uv', new THREE.InterleavedBufferAttribute(data, 2, 6));
+  geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes, count * 32, vertices), 1));
+  return geometry;
+}
+
+async function renderCoverBox() {
+  const textures = new THREE.TextureLoader();
+  const models = await readAsset('models.json').then(response => response.json());
+  const {path, count, vertices} = models.cajas.find(part => part.name === 'Caja 4');
+  const [bytes, map] = await Promise.all([
+    readAsset(path).then(response => response.arrayBuffer()),
+    textures.loadAsync('./assets/Caja-4-color.jpg'),
+  ]);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const geometry = meshGeometry(bytes, count, vertices);
+  geometry.center();
+  const material = new THREE.MeshStandardMaterial({map, roughness: .93, side: THREE.DoubleSide});
+  const scene = new THREE.Scene();
+  scene.add(new THREE.Mesh(geometry, material));
+  scene.add(new THREE.HemisphereLight(0xfff8ed, 0x9a7b69, 2.35));
+  const light = new THREE.DirectionalLight(0xfff1dd, 2.2);
+  light.position.set(-2, 4, 3);
+  scene.add(light);
+  const camera = new THREE.PerspectiveCamera(29, 1, .01, 8);
+  camera.position.set(.25, .21, 1.03);
+  camera.lookAt(0, 0, 0);
+  const renderer = new THREE.WebGLRenderer({alpha: true, antialias: true});
+  renderer.setSize(420, 420);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.render(scene, camera);
+  const image = explore.querySelector('.cover-box');
+  image.src = renderer.domElement.toDataURL('image/png');
+  image.hidden = false;
+  explore.querySelector('.cover-box-fallback').hidden = true;
+  geometry.dispose();
+  material.dispose();
+  map.dispose();
+  renderer.dispose();
+  renderer.forceContextLoss();
+}
+
 async function loadScene() {
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
   const scene = new THREE.Scene();
@@ -161,12 +232,7 @@ async function loadScene() {
       for (const map of [color, normal, roughness].filter(Boolean)) {
         map.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
       }
-      const data = new THREE.InterleavedBuffer(new Float32Array(bytes, 0, count * 8), 8);
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.InterleavedBufferAttribute(data, 3, 0));
-      geometry.setAttribute('normal', new THREE.InterleavedBufferAttribute(data, 3, 3));
-      geometry.setAttribute('uv', new THREE.InterleavedBufferAttribute(data, 2, 6));
-      geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes, count * 32, vertices), 1));
+      const geometry = meshGeometry(bytes, count, vertices);
       const material = new THREE.MeshStandardMaterial({
         map: color, normalMap: normal, roughnessMap: roughness, side: THREE.DoubleSide,
       });
@@ -234,7 +300,6 @@ async function loadScene() {
   }
 
   resize();
-  const {gsap, ScrollTrigger} = window;
   gsap.registerPlugin(ScrollTrigger);
   const cameraMotion = gsap.to(playhead, {
     progress: 1,
@@ -259,11 +324,11 @@ async function loadScene() {
       const scroll = self.scroll();
       stops = destinations.map(({section}) => scroll + section.getBoundingClientRect().top);
       stops.push(self.end);
-      document.documentElement.classList.toggle('has-scrolled', scroll > 55);
+      document.documentElement.classList.toggle('has-scrolled', scroll - scrollStart > 55);
       draw(scroll);
     },
     onUpdate(self) {
-      document.documentElement.classList.toggle('has-scrolled', self.scroll() > 55);
+      document.documentElement.classList.toggle('has-scrolled', self.scroll() - scrollStart > 55);
       if (reduceMotion.matches) draw(self.scroll());
     },
   });
@@ -281,6 +346,7 @@ async function readAsset(file) {
   if (!response.ok) throw new Error('No se pudo cargar ' + file);
   return response;
 }
+renderCoverBox().catch(error => console.warn('No se pudo dibujar la caja de portada.', error));
 loadScene().catch(error => {
   status.dataset.error = '';
   status.textContent = 'La vista 3D no está disponible.';
