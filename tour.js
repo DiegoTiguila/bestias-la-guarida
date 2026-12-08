@@ -30,7 +30,7 @@ coverMotion.add('(prefers-reduced-motion: no-preference)', () => {
     explore.removeEventListener('click', press);
   };
 });
-for (const link of [explore, document.querySelector('.enter')]) link.addEventListener('click', event => {
+explore.addEventListener('click', event => {
   if (reduceMotion.matches || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
   history.pushState(null, '', event.currentTarget.hash);
@@ -62,9 +62,13 @@ const shots = [
   { id: 'puerta', eye: [.46, 1.27, 4.95], target: [.46, 1.12, -.52], drift: [.20, -.14, -2.60], fov: 49 },
   { id: 'mirar', eye: [.83, 1.00, .99], target: [.18, 1.47, -.09], drift: [-.16, .13, -.23], fov: 36 },
   { id: 'mesa', eye: [.74, 1.24, .56], target: [-.22, .58, -.29], drift: [-.15, .17, -.24], fov: 45 },
+  { id: 'universo', eye: [.86, 1.02, .55], target: [-.08, .86, -.72], drift: [-.14, .1, -.18], fov: 52 },
+  { id: 'puertas', eye: [.71, 1.37, .32], target: [-.20, .61, -.26], drift: [-.17, .12, -.12], fov: 42 },
   { id: 'ficcion', eye: [.51, 1.04, -.36], target: [-.60, 1.02, -1.58], drift: [-.17, .07, -.11], fov: 34 },
+  { id: 'identidad', eye: [.66, 1.40, .51], target: [-.22, .60, -.29], drift: [-.14, .13, -.16], fov: 44 },
   { id: 'tecnologia', eye: [.91, .48, .36], target: [1.04, .24, -.25], drift: [.09, -.05, -.24], fov: 40 },
   { id: 'hallazgos', eye: [.93, .84, -.62], target: [.29, .32, -1.27], drift: [-.15, .12, .08], fov: 53 },
+  { id: 'bienvenida', eye: [.67, 1.15, 2.25], target: [.18, .89, -.44], drift: [-.11, -.03, -.29], fov: 52 },
 ];
 
 // Keep the house and its door together along the back wall.
@@ -283,7 +287,10 @@ async function loadScene() {
     if (!reduceMotion.matches) camera.position.addScaledVector(from.drift, drift);
     camera.position.lerp(to.eye, blend);
     target.lerpVectors(from.target, to.target, blend);
-    const offset = mobile ? 0 : -canvas.clientWidth * .17 * (first === 0 ? (reduceMotion.matches ? 0 : Math.max(drift, blend)) : 1);
+    const fromOffset = first === 0 ? (reduceMotion.matches ? 0 : drift) : 1 - 2 * (first % 2);
+    const toOffset = 1 - 2 * (last % 2);
+    const framingOffset = THREE.MathUtils.lerp(fromOffset, toOffset, blend);
+    const offset = mobile ? 0 : -canvas.clientWidth * .19 * framingOffset;
     camera.view.offsetX = offset;
     camera.fov = THREE.MathUtils.lerp(from.fov, to.fov, blend) + (mobile ? 14 : 0);
     camera.updateProjectionMatrix();
