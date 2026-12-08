@@ -6,15 +6,15 @@
   <meta name="description" content="Recorre la guarida de Bestias desde la mirada de sus niños.">
   <title>Bestias · La guarida</title>
   <link rel="stylesheet" href="https://use.typekit.net/oby8yfy.css">
-  <link rel="stylesheet" href="./style.css?v=cierre">
+  <link rel="stylesheet" href="./style.css?v=entrada-numeros">
   <script defer src="./vendor/gsap.min.js"></script>
   <script defer src="./vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="./tour.js?v=cierre"></script>
+  <script type="module" src="./tour.js?v=transiciones"></script>
 </head>
 <body>
   <div class="stage" aria-hidden="true"><canvas id="fort"></canvas></div>
   <p id="scene-status" role="status">Cargando la guarida…</p>
-  <header class="cover" aria-labelledby="welcome-title">
+  <header id="portada" class="cover" aria-labelledby="welcome-title">
     <div class="cover-content">
       <img class="cover-logo" src="./assets/bestias-white.png" alt="Logo de Bestias" width="3334" height="3334">
       <h1 id="welcome-title">Bienvenido al mundo de Bestias</h1>
@@ -37,104 +37,139 @@
   <button id="music-toggle" type="button">Activar música</button>
   <main id="recorrido" aria-label="Recorrido por la guarida de Bestias">
     <section id="puerta" class="stop" tabindex="-1">
+      <span class="chapter-number" aria-hidden="true">01</span>
       <div class="story">
-        <p class="subtitle">Una experiencia transmedia de exploración, misterio e imaginación colectiva.</p>
-        <h2>01. ¿Qué es Bestias?</h2>
-        <p>Dos niños curiosos y un poco extraños están convencidos de que nuestro mundo está habitado por criaturas fantásticas y fenómenos sobrenaturales. Para demostrarlo, construyeron sus propias herramientas de investigación y buscan exploradores que los ayuden a encontrar pistas de ese mundo escondido.</p>
-        <p>Bestias nos invita a redescubrir lo extraordinario en lo cotidiano y a construir, entre todos, un imaginario fantástico sobre el mundo que habitamos.</p>
+        <h2><span class="chapter-order">01. </span>¿Qué es Bestias?</h2>
+        <p>Bestias es una experiencia de narrativa colectiva en la que dos niños curiosos y extraños están convencidos de que el mundo está habitado por criaturas fantásticas y fenómenos sobrenaturales.</p>
+        <p>Por eso, buscan exploradores que los ayuden a recolectar pistas de este mundo escondido.</p>
+        <p>A través de la exploración, el juego y la imaginación, Bestias nos invita a construir colectivamente un universo fantástico sobre el mundo que ya habitamos.</p>
       </div>
     </section>
     <section id="mirar" class="stop">
+      <span class="chapter-number" aria-hidden="true">02</span>
       <div class="story">
-        <h2>02. ¿Por qué Bestias?</h2>
-        <p class="subtitle"><strong>¿Y si la tecnología nos invitara a explorar el mundo con más atención?</strong></p>
-        <p>Vivimos rodeados de dispositivos y experiencias digitales que demandan constantemente nuestra atención. Entre pantallas, notificaciones y estímulos, es fácil que pasemos por alto los pequeños detalles que hacen extraordinario nuestro entorno.</p>
-        <p>Bestias nos invita a replantear nuestra relación con la tecnología. Podemos usarla como una herramienta para explorar lo que tenemos cerca y mirarlo con nuevos ojos.</p>
-        <p>Con Bestias podemos construir juntos un mundo fantástico que coexista con nuestra realidad.</p>
+        <h2><span class="chapter-order">02. </span>¿Por qué Bestias?</h2>
+        <p>Bestias nace de la búsqueda por resignificar el papel de la tecnología: pasar de ser algo que demanda constantemente nuestra atención y nos distancia del mundo a una herramienta que nos invita a explorarlo y verlo con nuevos ojos.</p>
+        <p>Bestias nos invita a recuperar esa capacidad que teníamos de niños de encontrar historias, personajes y misterios en los lugares más cotidianos.</p>
+        <p>Con Bestias podemos descubrir un mundo fantástico dentro del que ya habitamos.</p>
       </div>
     </section>
-    <section id="mesa" class="stop">
+    <section id="exploradores" class="stop">
+      <span class="chapter-number" aria-hidden="true">03</span>
       <div class="story">
-        <h2>03. ¿Cómo funciona?</h2>
-        <p>En Bestias te conviertes en explorador. Con una cámara-walkie que construyeron los niños, puedes recorrer tu entorno, fotografiar lo que despierte tu curiosidad y compartir tus sospechas sobre lo que encontraste. Tus hallazgos llegan a la Guarida, un espacio inmersivo donde puedes consultar e intervenir las fotografías de otros exploradores, imaginar criaturas y establecer nuevas conexiones entre sus descubrimientos. Así, lo que aportas pasa a formar parte de un imaginario colectivo que sigue creciendo con el tiempo.</p>
+        <h2><span class="chapter-order">03. </span>¿Qué exploradores estamos buscando?</h2>
+        <p>Si ya creciste y todavía tienes ganas de jugar, la búsqueda es para ti.</p>
+        <p>Principalmente, jóvenes adultos de entre 20 y 30 años que habitan entornos urbanos, conviven constantemente con la tecnología y encuentran en la fantasía, la nostalgia y la creatividad otras maneras de relacionarse con el mundo.</p>
+        <p>Tal vez recorres los mismos lugares todos los días. ¿Te detendrías, te desviarías de tu camino o mirarías algo dos veces?</p>
+        <p>Para sumarte, basta con que estés dispuesto a imaginar que las criaturas fantásticas podrían existir.</p>
       </div>
     </section>
     <section id="universo" class="stop">
+      <span class="chapter-number" aria-hidden="true">04</span>
       <div class="story">
-        <h2>04. Un universo, distintas formas de habitarlo</h2>
-        <p class="subtitle"><strong>Una experiencia transmedia.</strong></p>
-        <p>Puedes entrar al universo de Bestias a través de distintos medios, objetos y espacios. Cada medio amplía la historia con algo propio y te propone una forma distinta de participar.</p>
-        <p>Tienes tres puertas de entrada independientes: descubrir, explorar y reinterpretar.</p>
-        <p>Puedes elegir cualquiera y vivir una experiencia completa sin seguir un orden obligatorio. Si cruzas más de una, encontrarás cómo se complementan y amplían el universo de Bestias.</p>
+        <h2><span class="chapter-order">04. </span>¿Qué nos hace diferentes?</h2>
+        <p>Muchas experiencias de fantasía nos invitan a escapar de la realidad para adentrarnos en mundos previamente imaginados. Bestias propone lo contrario: encontrar un mundo fantástico dentro de nuestra propia realidad.</p>
+        <p>A diferencia de muchas experiencias de realidad aumentada, no buscamos colocar criaturas digitales sobre el mundo físico, sino despertar la imaginación de las personas para que ellas mismas las descubran.</p>
+        <p>Tampoco proponemos una experiencia con misiones, recompensas o una historia que deba seguirse. Tú decides qué observar, qué interpretar y qué aportar al universo.</p>
+        <p>Lo que diferencia a Bestias es que lo extraordinario no viene dado por la tecnología ni por una narrativa preestablecida, sino por la mirada de quienes participan.</p>
       </div>
     </section>
     <section id="puertas" class="stop">
+      <span class="chapter-number" aria-hidden="true">05</span>
       <div class="story">
-        <h2>05. Tres puertas de entrada</h2>
-        <h3>01 — Descubrir</h3>
-        <p class="subtitle"><strong>El fanzine</strong></p>
-        <p>En esta publicación, contada desde la perspectiva de los niños, encuentras sus investigaciones, fotografías, dibujos, teorías y posibles avistamientos de criaturas extraordinarias.</p>
-        <p>El fanzine es un objeto del propio universo de Bestias. A través de sus páginas conoces la personalidad de los niños, su forma de mirar el mundo y los misterios que los llevaron a empezar la investigación.</p>
-        <h3>02 — Explorar</h3>
-        <p class="subtitle"><strong>La cámara-walkie</strong></p>
-        <p>Tienes en las manos un dispositivo portátil que reúne una cámara, un walkie-talkie y un juguete de exploración.</p>
-        <p>Con él puedes recorrer libremente tu entorno, fotografiar posibles evidencias y registrar tus sospechas. Las voces de los niños acompañan tus descubrimientos con pequeñas respuestas sonoras.</p>
-        <p>Puedes prestar atención a lo que te rodea y decidir qué fotografiar. El dispositivo funciona sin pantalla ni misiones asignadas.</p>
-        <h3>03 — Reinterpretar</h3>
-        <p class="subtitle"><strong>La Guarida</strong></p>
-        <p>Entras al escondite y taller de investigación de los niños, un espacio inmersivo donde se reúnen los hallazgos que tú y otros exploradores han registrado.</p>
-        <p>Dentro puedes consultar un archivo colectivo de fotografías, descubrir las interpretaciones de otras personas y dibujar sobre los hallazgos para compartir tu manera de verlos.</p>
-        <p>Tu interpretación queda junto a las demás. Tú y otras personas pueden imaginar diferentes criaturas, teorías e historias a partir de una misma fotografía.</p>
-        <p>Puedes participar en la Guarida incluso si todavía no has usado la cámara ni leído el fanzine.</p>
+        <h2><span class="chapter-order">05. </span>¿Cómo funciona?</h2>
+        <p>Los dos niños han comenzado una investigación sobre las criaturas y los fenómenos extraños que parecen habitar nuestro entorno.</p>
+        <p>Para continuarla, han construido sus propias herramientas de exploración, recopilado sus descubrimientos y establecido una Guarida donde reunir las evidencias.</p>
+        <p>En Bestias te conviertes en explorador. Puedes conocer las investigaciones de los niños, salir a explorar con el walkie-talkie con cámara que diseñaron y reinterpretar los hallazgos que otros exploradores han dejado en la Guarida.</p>
+        <p>Cada participación aporta algo nuevo a la investigación y amplía el imaginario colectivo de Bestias.</p>
+      </div>
+    </section>
+    <section id="transmedia" class="stop">
+      <span class="chapter-number" aria-hidden="true">06</span>
+      <div class="story">
+        <h2><span class="chapter-order">06. </span>Un universo transmedia</h2>
+        <p>Bestias se plantea como una experiencia transmedia porque su universo narrativo no está contenido en un solo medio, sino que se construye y expande a través de diferentes experiencias.</p>
+        <p>Cada medio aprovecha sus propias características para revelar una dimensión distinta del mundo de los niños.</p>
+        <p>No buscamos reproducir la misma historia en diferentes formatos, sino permitir que cada uno aporte algo que los demás no pueden ofrecer.</p>
+        <p>Estas experiencias funcionan como diferentes puertas de entrada al universo. Puedes descubrirlas en el orden que prefieras y formar parte de Bestias desde cualquiera de ellas.</p>
+      </div>
+    </section>
+    <section id="medios" class="stop">
+      <span class="chapter-number" aria-hidden="true">07</span>
+      <div class="story">
+        <h2><span class="chapter-order">07. </span>Las puertas de entrada</h2>
+        <h3>Descubrir — El fanzine</h3>
+        <p>Con el fanzine puedes conocer el universo desde la perspectiva de los niños. A través de sus ilustraciones, anotaciones y teorías, descubres cómo interpretan el mundo y qué los llevó a comenzar esta investigación.</p>
+        <h3>Explorar — El walkie-talkie</h3>
+        <p>El walkie-talkie con cámara lleva ese imaginario al mundo físico. Puedes recorrer tu entorno, observarlo con atención y fotografiar lo que podría convertirse en una evidencia.</p>
+        <p>Las voces de los niños reaccionan a tus descubrimientos y te acompañan mientras exploras a tu ritmo.</p>
+        <h3>Reinterpretar — La Guarida</h3>
+        <p>La Guarida es el espacio donde convergen los hallazgos de los exploradores. Aquí puedes descubrir las fotografías que otras personas han dejado, dibujar sobre ellas e imaginar las criaturas o historias que podrían esconder.</p>
+        <h3>Llevar consigo — Los charms</h3>
+        <p>Con los charms puedes llevar una pequeña parte de este universo a tu vida cotidiana. Son objetos de pertenencia que te identifican como explorador y mantienen vivo tu vínculo con Bestias más allá de la experiencia.</p>
+        <p>Estas puertas de entrada no compiten entre sí, sino que se complementan y expanden el universo: podemos conocerlo, explorarlo, transformarlo y llevarlo con nosotros.</p>
       </div>
     </section>
     <section id="ficcion" class="stop">
+      <span class="chapter-number" aria-hidden="true">08</span>
       <div class="story">
-        <h2>06. Una historia que nadie escribe por completo</h2>
-        <p>En Bestias construimos la ficción entre todos, a partir de nuestros hallazgos.</p>
-        <p>Podemos imaginar distintas formas para las criaturas y proponer nuestras propias respuestas a cada misterio. Una sombra, una grieta o una figura entre las hojas pueden significar algo distinto para cada persona que las mire.</p>
-        <p>Mientras estás fuera, la historia sigue creciendo. Cuando vuelves a la Guarida, puedes descubrir interpretaciones y conexiones que otras personas han hecho a partir de tus hallazgos.</p>
-        <p>Cada interpretación que compartimos ayuda a mantener vivo un misterio que sigue abierto.</p>
+        <h2><span class="chapter-order">08. </span>Una historia que nadie escribe por completo</h2>
+        <p>A diferencia de una narrativa tradicional, Bestias no tiene una historia completamente definida ni un desenlace establecido.</p>
+        <p>Los dos niños plantean las bases de este universo, pero son los exploradores quienes lo amplían a través de sus descubrimientos e interpretaciones.</p>
+        <p>Una fotografía tomada por una persona puede convertirse en una criatura imaginada por alguien más. Un lugar cotidiano puede adquirir un significado completamente nuevo gracias a las historias que otros han construido alrededor de él.</p>
+        <p>Cada contribución permanece como parte de una investigación que continúa creciendo con la llegada de nuevos exploradores.</p>
+        <p>Con tus aportaciones te conviertes en coautor de este universo.</p>
       </div>
     </section>
     <section id="identidad" class="stop">
+      <span class="chapter-number" aria-hidden="true">09</span>
       <div class="story">
-        <h2>07. Construir un mundo</h2>
-        <p class="subtitle"><strong>Un universo diseñado desde la perspectiva de dos niños.</strong></p>
-        <p>Cuando entras en Bestias, puedes imaginar cómo dos niños curiosos construirían sus herramientas, documentarían sus investigaciones y decorarían su escondite. Esa perspectiva guía lo que ves y escuchas.</p>
-        <p>En sus dibujos, recortes, anotaciones, objetos intervenidos y mecanismos improvisados encuentras un lenguaje visual que combina la imaginación infantil, la cultura DIY y la energía del rock.</p>
-        <p>Reconoces esa misma identidad en el fanzine, la cámara, los personajes, la escenografía, la música y las interacciones digitales de la Guarida.</p>
-        <p>En cada pieza puedes reconocer un fragmento del mismo mundo.</p>
+        <h2><span class="chapter-order">09. </span>Darle identidad a lo imaginario</h2>
+        <p>Para construir la identidad de Bestias, partimos de una pregunta: ¿cómo se vería este universo si realmente hubiera sido construido por dos niños?</p>
+        <p>La identidad nace de esa mirada infantil, curiosa, imperfecta y experimental.</p>
+        <p>Los dibujos, las anotaciones, las texturas, los objetos intervenidos y los materiales cotidianos construyen un lenguaje visual que refleja la personalidad de sus creadores.</p>
+        <p>El propio signo de Bestias funciona como una marca de descubrimiento, una manera de señalar que en algún lugar se ha encontrado algo extraordinario.</p>
+        <p>Este lenguaje se extiende desde las piezas gráficas hasta los dispositivos, los espacios físicos, las interfaces y el universo sonoro.</p>
+        <p>Más que aplicar una identidad gráfica sobre diferentes objetos, buscamos que cada elemento parezca pertenecer genuinamente al mismo mundo.</p>
       </div>
     </section>
-    <section id="tecnologia" class="stop">
-      <div class="story">
-        <h2>08. Tecnología al servicio de la imaginación</h2>
-        <p>Tus descubrimientos en el mundo físico se conectan con un universo narrativo compartido mediante computación creativa, electrónica, fabricación digital, diseño de interacción y producción audiovisual.</p>
-        <h3>Electrónica y diseño de objeto</h3>
-        <p>La cámara-walkie que usas integra un microcontrolador ESP32-S3 con el que puedes capturar fotografías, registrarlas en una microSD, grabar audio, registrar la ubicación y comunicarte de forma inalámbrica.</p>
-        <p>Al tomarla en la mano, encuentras una carcasa modelada en Rhino e impresa en 3D. Dentro están los componentes electrónicos, en un objeto inspirado en los juguetes y artefactos de los niños.</p>
-        <h3>Entornos virtuales e interacción</h3>
-        <p>Cuando entras a la Guarida, recorres un entorno 3D interactivo en tiempo real desarrollado en Unreal Engine. Allí ves la escenografía digital, las animaciones de los personajes y los hallazgos de los exploradores.</p>
-        <p>A través de las interfaces de la Guarida puedes consultar las fotografías del archivo colectivo y dibujar sobre ellas.</p>
-        <h3>Conectividad y arquitectura de datos</h3>
-        <p>Puedes guardar, recuperar y compartir tus hallazgos gracias a una infraestructura en la nube alojada en Railway que conecta los dispositivos físicos con la Guarida.</p>
-        <p>Cada vez que aportas un hallazgo, tu experiencia se suma a un archivo colectivo que sigue cambiando.</p>
-        <h3>Diseño sonoro y composición musical</h3>
-        <p>Mientras exploras, escuchas las voces de los niños, los sonidos del dispositivo y la música original de Bestias.</p>
-        <p>En la música escuchas el resultado de combinar programación algorítmica en TidalCycles con Ableton Live y una estética inspirada en el rock.</p>
-        <p>Los personajes responden con sonidos a acciones concretas para acompañarte mientras exploras a tu ritmo.</p>
-        <h3>La imaginación como decisión de diseño</h3>
-        <p>Puedes interpretar tus descubrimientos e imaginar tus propias criaturas. La experiencia funciona sin inteligencia artificial generativa.</p>
-        <p>La tecnología te ayuda a registrar, interactuar y construir un archivo compartido. Entre todos damos significado a los hallazgos.</p>
+    <section id="sistema-visual" class="stop">
+      <span class="chapter-number" aria-hidden="true">10</span>
+      <div class="story visual-system">
+        <h2><span class="chapter-order">10. </span>El signo y el sistema visual</h2>
+        <figure class="identity-sign">
+          <img src="./assets/bestias-signo.svg" alt="Una criatura fantástica sostiene una bandera." width="800" height="800" loading="lazy">
+        </figure>
+        <p>El símbolo de Bestias representa a una criatura sosteniendo una bandera que funciona como marcador de un hallazgo. Su trazo irregular conserva la espontaneidad del dibujo infantil.</p>
+        <h3>Paleta cromática</h3>
+        <p>La paleta cromática nace de la iluminación de la Guarida, combinando azules y violetas que evocan misterio con rojos y rosas que aportan calidez y destacan los descubrimientos.</p>
+        <ul class="swatches" aria-label="Paleta cromática de Bestias">
+          <li><span style="--swatch:#01030D"></span>#01030D</li>
+          <li><span style="--swatch:#382F81"></span>#382F81</li>
+          <li><span style="--swatch:#0D43A0"></span>#0D43A0</li>
+          <li><span style="--swatch:#8E244F"></span>#8E244F</li>
+          <li><span style="--swatch:#FF3121"></span>#FF3121</li>
+          <li><span style="--swatch:#FF3067"></span>#FF3067</li>
+        </ul>
+        <h3>Tipografía</h3>
+        <p>El sistema tipográfico combina Charcuterie Sans y Adelphi para equilibrar personalidad y legibilidad, mientras que Brush Up y Plunct recuperan la espontaneidad de las anotaciones de los niños.</p>
+        <dl class="type-specimens">
+          <div><dt>Charcuterie Sans</dt><dd class="specimen-charcuterie">La Guarida</dd></div>
+          <div><dt>Adelphi PE Variable</dt><dd class="specimen-adelphi">Todo hallazgo empieza con una mirada.</dd></div>
+          <div><dt>Brush Up</dt><dd class="specimen-brush">¡Sigue las pistas!</dd></div>
+          <div><dt>Plunct</dt><dd class="specimen-plunct">Vi algo entre las hojas…</dd></div>
+        </dl>
       </div>
     </section>
-    <section id="hallazgos" class="stop">
+    <section id="marca" class="stop">
+      <span class="chapter-number" aria-hidden="true">11</span>
       <div class="story">
-        <h2>09. Otra manera de relacionarnos con la tecnología</h2>
-        <p>Con Bestias podemos usar la tecnología para estimular nuestra curiosidad, recuperar nuestra capacidad de asombro y conectar nuestra imaginación con la de otras personas.</p>
-        <p>Podemos participar a nuestro ritmo, decidir qué queremos descubrir y seguir imaginando después de apagar el dispositivo.</p>
-        <p>Bestias nos invita a volver a mirar los lugares que creíamos conocer. Nuestros pequeños descubrimientos pueden convertirse en parte de una historia fantástica que imaginamos entre todos.</p>
+        <h2><span class="chapter-order">11. </span>Una marca que se comporta como sus personajes</h2>
+        <p>La personalidad de Bestias no termina en su identidad visual. También se manifiesta en la manera en la que habla, reacciona y establece una relación con los exploradores.</p>
+        <p>Por eso, la marca no se comunica desde la voz de una institución, sino desde la perspectiva de los dos niños que han iniciado esta investigación.</p>
+        <p>Su lenguaje es espontáneo, cercano, juguetón y, en ocasiones, un poco absurdo. No pretenden tener todas las respuestas y sienten tanta curiosidad por los descubrimientos como los propios exploradores.</p>
+        <p>Desde las invitaciones hasta las interacciones con el walkie-talkie, buscamos que cada punto de contacto mantenga esa misma personalidad.</p>
+        <p>Así, la identidad de Bestias no solo nos permite reconocer su universo, sino también sentir que estamos interactuando con alguien que lo habita.</p>
       </div>
     </section>
     <section id="bienvenida" class="stop">

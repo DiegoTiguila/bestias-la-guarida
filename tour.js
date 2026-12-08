@@ -30,13 +30,33 @@ coverMotion.add('(prefers-reduced-motion: no-preference)', () => {
     explore.removeEventListener('click', press);
   };
 });
+const chapters = [...document.querySelectorAll('.cover, #recorrido > .stop')];
+const entrance = document.querySelector('#puerta');
+let navigationReadyAt = 0;
+
+function goToChapter(chapter, {push = false} = {}) {
+  const hash = '#' + chapter.id;
+  if (push) history.pushState(null, '', hash);
+  else history.replaceState(null, '', hash);
+  navigationReadyAt = performance.now() + (chapter === entrance ? 950 : 600);
+  chapter.scrollIntoView({behavior: reduceMotion.matches ? 'instant' : 'smooth'});
+}
+
 explore.addEventListener('click', event => {
-  if (reduceMotion.matches || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
-  history.pushState(null, '', event.currentTarget.hash);
-  const entrance = document.querySelector('#puerta');
   entrance.focus({preventScroll: true});
-  entrance.scrollIntoView({behavior: 'smooth'});
+  goToChapter(entrance, {push: true});
+});
+document.addEventListener('keydown', event => {
+  const step = {ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1}[event.key];
+  if (!step || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey ||
+      event.shiftKey || event.target.closest?.('input, textarea, select, [contenteditable], audio')) return;
+  event.preventDefault();
+  if (event.repeat || performance.now() < navigationReadyAt) return;
+  const current = Math.max(0, chapters.findLastIndex(chapter => chapter.getBoundingClientRect().top <= 2));
+  const next = chapters[current + step];
+  if (next) goToChapter(next);
 });
 music.volume = .32;
 music.addEventListener('playing', () => {
@@ -61,13 +81,15 @@ musicToggle.addEventListener('click', async () => {
 const shots = [
   { id: 'puerta', eye: [.46, 1.27, 4.95], target: [.46, 1.12, -.52], drift: [.20, -.14, -2.60], fov: 49 },
   { id: 'mirar', eye: [.83, 1.00, .99], target: [.18, 1.47, -.09], drift: [-.16, .13, -.23], fov: 36 },
-  { id: 'mesa', eye: [.74, 1.24, .56], target: [-.22, .58, -.29], drift: [-.15, .17, -.24], fov: 45 },
+  { id: 'exploradores', eye: [.89, 1.05, 1.28], target: [.04, .81, -.76], drift: [-.13, .03, -.27], fov: 52 },
   { id: 'universo', eye: [.86, 1.02, .55], target: [-.08, .86, -.72], drift: [-.14, .1, -.18], fov: 52 },
-  { id: 'puertas', eye: [.71, 1.37, .32], target: [-.20, .61, -.26], drift: [-.17, .12, -.12], fov: 42 },
+  { id: 'puertas', eye: [.91, .48, .36], target: [1.04, .24, -.25], drift: [.09, -.05, -.24], fov: 40 },
+  { id: 'transmedia', eye: [.88, 1.16, .48], target: [-.13, .88, -.88], drift: [-.12, .12, -.19], fov: 51 },
+  { id: 'medios', eye: [.93, .84, -.62], target: [.29, .32, -1.27], drift: [-.15, .12, .08], fov: 53 },
   { id: 'ficcion', eye: [.51, 1.04, -.36], target: [-.60, 1.02, -1.58], drift: [-.17, .07, -.11], fov: 34 },
-  { id: 'identidad', eye: [.66, 1.40, .51], target: [-.22, .60, -.29], drift: [-.14, .13, -.16], fov: 44 },
-  { id: 'tecnologia', eye: [.91, .48, .36], target: [1.04, .24, -.25], drift: [.09, -.05, -.24], fov: 40 },
-  { id: 'hallazgos', eye: [.93, .84, -.62], target: [.29, .32, -1.27], drift: [-.15, .12, .08], fov: 53 },
+  { id: 'identidad', eye: [.66, 1.40, .51], target: [-.47, .60, -.06], drift: [-.14, .13, -.16], fov: 44 },
+  { id: 'sistema-visual', eye: [.51, 1.04, -.36], target: [-.60, 1.02, -1.58], drift: [-.17, .07, -.11], fov: 41 },
+  { id: 'marca', eye: [.62, 1.04, .10], target: [.26, 1.48, .02], drift: [.13, .04, .04], fov: 42 },
   { id: 'bienvenida', eye: [.67, 1.15, 2.25], target: [.18, .89, -.44], drift: [-.11, -.03, -.29], fov: 52 },
 ];
 
@@ -268,6 +290,7 @@ async function loadScene() {
   }));
   let stops = [];
   const playhead = {progress: 0};
+  const scrubSeconds = .72;
   let scrollRange = 0;
   let scrollStart = 0;
   let mobile;
@@ -281,7 +304,7 @@ async function loadScene() {
     const from = destinations[first];
     const to = destinations[last];
     const drift = THREE.MathUtils.smootherstep(progress, .04, first === last ? 1 : .68);
-    const blend = reduceMotion.matches || first === last ? 0 : THREE.MathUtils.smootherstep(progress, .57, 1);
+    const blend = reduceMotion.matches || first === last ? 0 : THREE.MathUtils.smootherstep(progress, first === 0 ? .68 : .48, 1);
 
     camera.position.copy(from.eye);
     if (!reduceMotion.matches) camera.position.addScaledVector(from.drift, drift);
@@ -308,6 +331,15 @@ async function loadScene() {
 
   resize();
   gsap.registerPlugin(ScrollTrigger);
+  if (!reduceMotion.matches) {
+    for (const number of document.querySelectorAll('.chapter-number')) {
+      gsap.to(number, {
+        '--number-framing': 1,
+        ease: 'none',
+        scrollTrigger: {trigger: number.parentElement, start: 'top 28%', end: 'top top', scrub: true},
+      });
+    }
+  }
   const cameraMotion = gsap.to(playhead, {
     progress: 1,
     ease: 'none',
@@ -323,7 +355,7 @@ async function loadScene() {
     start: 'top top',
     end: 'bottom bottom',
     animation: cameraMotion,
-    scrub: reduceMotion.matches ? true : .65,
+    scrub: reduceMotion.matches ? true : scrubSeconds,
     onRefresh(self) {
       resize();
       scrollStart = self.start;
@@ -340,7 +372,7 @@ async function loadScene() {
     },
   });
   reduceMotion.addEventListener('change', () => {
-    tour.scrubDuration(reduceMotion.matches ? 0 : .65);
+    tour.scrubDuration(reduceMotion.matches ? 0 : scrubSeconds);
     cameraMotion.totalProgress(tour.progress);
     draw(tour.scroll());
   });
