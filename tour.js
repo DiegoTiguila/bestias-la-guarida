@@ -6,7 +6,7 @@ const canvas = document.querySelector('#fort');
 
 // Each section arrives on a framed subject, then drifts before the next transition.
 const shots = [
-  { id: 'puerta', eye: [.99, 1.16, 2.24], target: [.04, 1.0, -.52], drift: [-.15, -.06, -.52], fov: 55 },
+  { id: 'puerta', eye: [.46, 1.27, 4.95], target: [.46, 1.12, -.52], drift: [.20, -.14, -2.60], fov: 49 },
   { id: 'mirar', eye: [.83, 1.00, .99], target: [.18, 1.47, -.09], drift: [-.16, .13, -.23], fov: 36 },
   { id: 'mesa', eye: [.74, 1.24, .56], target: [-.22, .58, -.29], drift: [-.15, .17, -.24], fov: 45 },
   { id: 'ficcion', eye: [.51, 1.04, -.36], target: [-.60, 1.02, -1.58], drift: [-.17, .07, -.11], fov: 34 },
@@ -143,6 +143,8 @@ async function loadScene() {
     if (!reduceMotion.matches) camera.position.addScaledVector(from.drift, drift);
     camera.position.lerp(to.eye, blend);
     target.lerpVectors(from.target, to.target, blend);
+    const offset = mobile ? 0 : -canvas.clientWidth * .17 * (first === 0 ? (reduceMotion.matches ? 0 : Math.max(drift, blend)) : 1);
+    camera.view.offsetX = offset;
     camera.fov = THREE.MathUtils.lerp(from.fov, to.fov, blend) + (mobile ? 14 : 0);
     camera.updateProjectionMatrix();
     camera.lookAt(target);
