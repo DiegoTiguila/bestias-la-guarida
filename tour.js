@@ -4,11 +4,14 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const status = document.querySelector('#scene-status');
 const canvas = document.querySelector('#fort');
 
-// Coordinates are in meters in the exported model. Each shot defines an eye and a target.
+// Each section arrives on a framed subject, then drifts before the next transition.
 const shots = [
-  { eye: [.99, 1.16, 2.24], target: [.04, 1.0, -.52] },
-  { eye: [.88, 1.08, .93], target: [-.18, .57, -.28] },
-  { eye: [.93, .84, -.62], target: [.31, .31, -1.30] },
+  { id: 'puerta', eye: [.99, 1.16, 2.24], target: [.04, 1.0, -.52], drift: [-.15, -.06, -.52], fov: 55 },
+  { id: 'mirar', eye: [.88, 1.06, 1.02], target: [.27, 1.49, .01], drift: [-.13, .10, -.25], fov: 39 },
+  { id: 'mesa', eye: [.74, 1.24, .56], target: [-.22, .58, -.29], drift: [-.15, .17, -.24], fov: 45 },
+  { id: 'ficcion', eye: [.51, 1.04, -.36], target: [-.60, 1.02, -1.58], drift: [-.17, .07, -.11], fov: 34 },
+  { id: 'tecnologia', eye: [.91, .48, .36], target: [1.04, .24, -.25], drift: [.09, -.05, -.24], fov: 40 },
+  { id: 'hallazgos', eye: [.93, .84, -.62], target: [.29, .32, -1.27], drift: [-.15, .12, .08], fov: 53 },
 ];
 
 // Keep the house and its door together along the back wall.
@@ -53,7 +56,9 @@ async function loadScene() {
   canopy.position.set(-.34, 1.48, -.73);
   const edge = new THREE.PointLight(0x486bff, .95, 2.8, 2);
   edge.position.set(.93, 1.03, -.18);
-  scene.add(canopy, edge);
+  const boxFill = new THREE.PointLight(0xffbe92, .16, 1.2, 2);
+  boxFill.position.set(1.04, .54, .18);
+  scene.add(canopy, edge, boxFill);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshStandardMaterial({color:0x171321}));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -.012;
@@ -110,49 +115,66 @@ async function loadScene() {
     else scene.add(object);
   }));
 
-  const destinations = shots.map(({eye, target}) => ({
+  const destinations = shots.map(({id, eye, target, drift, fov}) => ({
+    section: document.getElementById(id),
     eye: new THREE.Vector3(...eye),
     target: new THREE.Vector3(...target),
+    drift: new THREE.Vector3(...drift),
+    fov,
   }));
-  const progress = {value: 0};
-  function draw() {
-    document.documentElement.classList.toggle('has-scrolled', progress.value > .055);
-    const value = reduceMotion.matches ? Math.min(shots.length - 1, Math.floor(progress.value + .001)) : progress.value;
-    const first = Math.floor(value);
+  let stops = [];
+  let lastScroll = window.scrollY;
+  let mobile;
+
+  function draw(scroll = lastScroll) {
+    lastScroll = scroll;
+    const first = Math.max(0, stops.findLastIndex(start => scroll >= start));
     const last = Math.min(first + 1, shots.length - 1);
-    const blend = THREE.MathUtils.smootherstep(value - first, .44, .93);
-    camera.position.lerpVectors(destinations[first].eye, destinations[last].eye, blend);
-    target.lerpVectors(destinations[first].target, destinations[last].target, blend);
+    const start = stops[first];
+    const end = stops[first + 1];
+    const progress = THREE.MathUtils.clamp((scroll - start) / Math.max(1, end - start), 0, 1);
+    const from = destinations[first];
+    const to = destinations[last];
+    const drift = THREE.MathUtils.smootherstep(progress, .04, first === last ? 1 : .68);
+    const blend = reduceMotion.matches || first === last ? 0 : THREE.MathUtils.smootherstep(progress, .72, 1);
+
+    document.documentElement.classList.toggle('has-scrolled', scroll > 55);
+    camera.position.copy(from.eye);
+    if (!reduceMotion.matches) camera.position.addScaledVector(from.drift, drift);
+    camera.position.lerp(to.eye, blend);
+    target.lerpVectors(from.target, to.target, blend);
+    camera.fov = THREE.MathUtils.lerp(from.fov, to.fov, blend) + (mobile ? 14 : 0);
+    camera.updateProjectionMatrix();
     camera.lookAt(target);
     renderer.render(scene, camera);
   }
+
   function resize() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
+    mobile = width <= 680;
     renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.fov = width < 680 ? 67 : 55;
-    // Leave room for captions on the left at desktop sizes and below on mobile.
-    camera.setViewOffset(width, height, 0, width < 680 ? height * .11 : 0, width, height);
-    camera.updateProjectionMatrix();
-    draw();
+    camera.setViewOffset(width, height, mobile ? 0 : -width * .17, mobile ? height * .17 : 0, width, height);
   }
-  window.addEventListener('resize', resize);
-  reduceMotion.addEventListener('change', draw);
+
   resize();
-  window.gsap.registerPlugin(window.ScrollTrigger);
-  window.gsap.to(progress, {
-    value: shots.length - 1,
-    ease: 'none',
-    onUpdate: draw,
-    scrollTrigger: {
-      trigger: '#recorrido',
-      start: 'top top',
-      endTrigger: '#ficcion',
-      end: 'top top',
-      scrub: true,
+  const {gsap, ScrollTrigger} = window;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({
+    trigger: '#recorrido',
+    start: 'top top',
+    end: 'bottom bottom',
+    onRefresh(self) {
+      resize();
+      stops = destinations.map(({section}) => self.scroll() + section.getBoundingClientRect().top);
+      stops.push(self.end);
+      draw(self.scroll());
+    },
+    onUpdate(self) {
+      draw(self.scroll());
     },
   });
+  reduceMotion.addEventListener('change', () => draw());
   document.documentElement.classList.add('ready');
   status.textContent = '';
 }

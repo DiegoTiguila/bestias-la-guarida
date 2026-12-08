@@ -1,6 +1,6 @@
 @font-face{font-family:"Bestias Charcuterie";src:local("Charcuterie Sans Bold"),local("CharcuterieSans-Bold");font-weight:700}
 @font-face{font-family:"Bestias Adelphi";src:local("Adelphi PE Variable"),local("AdelphiPEVF-All");font-weight:100 900}
-:root{color-scheme:dark;--ink:#f8ecdf;--accent:#ffb48a;--edge:clamp(1.2rem,5.5vw,6.5rem);font-family:"Bestias Adelphi","Adelphi PE Variable",system-ui,sans-serif;background:#0a0817;color:var(--ink)}
+:root{color-scheme:dark;--paper:#f2e7d0;--ink:#242320;--moss:#435642;--blue:#718894;--gold:#e5b756;--thread:#ae342e;--accent:var(--thread);--edge:clamp(1.2rem,5.5vw,6.5rem);font-family:"Bestias Adelphi","Adelphi PE Variable",system-ui,sans-serif;background:#0a0817;color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0}
 a{color:inherit}
@@ -10,7 +10,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .ready #fort{opacity:1}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0817db,transparent 64%),linear-gradient(0deg,#0a0817b0,transparent 42%);opacity:0;transition:opacity .3s}
 .has-scrolled .stage::after{opacity:1}
-#scene-status{position:fixed;z-index:2;inset:auto var(--edge) 1rem;margin:0;font-size:.875rem}
+#scene-status{color:var(--paper);position:fixed;z-index:2;inset:auto var(--edge) 1rem;margin:0;font-size:.875rem}
 #scene-status:empty{display:none}
 #recorrido{position:relative}
 .stop{height:150svh;position:relative;pointer-events:none}
@@ -20,21 +20,22 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .has-scrolled #puerta .story,html:has(#scene-status[data-error]) #puerta .story{visibility:visible;opacity:1}
 .story a{pointer-events:auto}
 .label{font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 .65rem}
-h1,h2{font-family:"Bestias Charcuterie","Charcuterie Sans","Avenir Next Condensed",sans-serif;font-weight:700;font-size:clamp(2rem,3.5vw,3.7rem);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1,h2{color:var(--thread);font-family:"Bestias Charcuterie","Charcuterie Sans","Avenir Next Condensed",sans-serif;font-weight:700;font-size:clamp(2rem,3.5vw,3.7rem);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
 em{color:var(--accent);font-style:normal}
 .story p:not(.label){max-width:32ch;line-height:1.5;font-size:clamp(1rem,1.45vw,1.15rem);margin:.8rem 0 0}
 .enter{margin-top:1rem;text-underline-offset:.3em}
 @media(max-width:680px){.stage::after{background:linear-gradient(0deg,#0a0817ed,transparent 62%)}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
 
-.story{display:block;top:clamp(1rem,6svh,4rem);height:auto;max-width:36rem;margin-right:var(--edge);padding:clamp(1rem,3vw,2rem);background:#100d20;color:#f8ecdf;text-shadow:none;border:1px solid #52465e;border-radius:.5rem}
+.story{display:block;top:clamp(1rem,6svh,4rem);height:auto;max-width:min(36rem,46vw);margin-right:var(--edge);padding:clamp(1rem,3vw,2rem);background:var(--paper);color:var(--ink);text-shadow:none}
 .stop{height:auto;min-height:150svh;padding-block:clamp(1rem,6svh,4rem) 24svh}
-.stop:last-child{min-height:100svh;padding-bottom:12svh}
+.stop:last-child{min-height:132svh;padding-bottom:12svh}
 #puerta .story{top:auto;margin-top:34svh}
 .story p:not(.label),.story li{max-width:57ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55}
 .story ul,.story ol{margin:1rem 0 0;padding-left:1.25rem}
 .story li+li{margin-top:.65rem}
-.story strong{color:#ffd2b7}
-.enter{display:inline-block}
+.story strong{color:var(--moss)}
+.enter{display:inline-block;text-decoration-color:var(--blue);text-decoration-thickness:.13em}
+.enter:focus-visible{outline-color:var(--ink);background:var(--gold)}
 @media(max-height:660px){.story{position:relative;top:auto}}
-@media(max-width:680px){.story{position:relative;top:auto;margin-top:44svh}.stop:not(:last-child){padding-bottom:12svh}}
+@media(max-width:680px){.story{position:relative;top:auto;max-width:36rem;margin-top:44svh}.stop:not(:last-child){padding-bottom:12svh}}
